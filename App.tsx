@@ -1,21 +1,28 @@
 import React from 'react';
 import {StatusBar} from 'react-native';
-import {
-  SafeAreaProvider,
-  SafeAreaView,
-} from 'react-native-safe-area-context';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
+import {BottomSheetModalProvider} from '@gorhom/bottom-sheet';
 
-import HomeScreen from './src/screens/Home/HomeScreen';
+import RootNavigator from './src/navigation/RootNavigator';
+import {
+  colors,
+  initializeStyles,
+} from './src/theme/globalStyles';
+
+initializeStyles();
 
 function App() {
   return (
-    <SafeAreaProvider>
-      <SafeAreaView
-        style={{flex: 1, backgroundColor: '#101210'}}>
-        <StatusBar barStyle="light-content" />
-        <HomeScreen />
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <GestureHandlerRootView
+      style={{flex: 1, backgroundColor: colors.background}}>
+      <SafeAreaProvider>
+        <BottomSheetModalProvider>
+          <StatusBar barStyle="light-content" />
+          <RootNavigator />
+        </BottomSheetModalProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
 
