@@ -3,14 +3,12 @@ import {
   NavigationContainer,
   DarkTheme,
 } from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-
-import {RootStackParamList} from './types';
+import {observer} from 'mobx-react-lite';
+import {authStore} from '../stores/AuthStore';
 import {colors} from '../theme/globalStyles';
-import BottomTabs from './BottomTabs';
-import WorkoutDetailsScreen from '../screens/Workouts/WorkoutDetailsScreen';
-
-const Stack = createNativeStackNavigator<RootStackParamList>();
+import InitScreen from '../screens/Init/InitScreen';
+import PublicStack from './PublicStack';
+import PrivateStack from './PrivateStack';
 
 const theme = {
   ...DarkTheme,
@@ -24,31 +22,20 @@ const theme = {
   },
 };
 
-export default function RootNavigator() {
+const RootNavigator = observer(function RootNavigator() {
+  if (authStore.isLoading) {
+    return <InitScreen />;
+  }
+
   return (
     <NavigationContainer theme={theme}>
-      <Stack.Navigator
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: colors.background,
-          },
-          headerTintColor: colors.text,
-          contentStyle: {
-            backgroundColor: colors.background,
-          },
-        }}>
-        <Stack.Screen
-          name="Main"
-          component={BottomTabs}
-          options={{headerShown: false}}
-        />
-
-        <Stack.Screen
-          name="WorkoutDetails"
-          component={WorkoutDetailsScreen}
-          options={{title: 'Workout Details'}}
-        />
-      </Stack.Navigator>
+      {authStore.isAuthenticated ? (
+        <PrivateStack />
+      ) : (
+        <PublicStack />
+      )}
     </NavigationContainer>
   );
-}
+});
+
+export default RootNavigator;

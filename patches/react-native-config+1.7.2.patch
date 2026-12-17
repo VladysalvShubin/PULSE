@@ -1,0 +1,114 @@
+diff --git a/node_modules/react-native-config/Package.swift b/node_modules/react-native-config/Package.swift
+new file mode 100644
+index 0000000..93a8be2
+--- /dev/null
++++ b/node_modules/react-native-config/Package.swift
+@@ -0,0 +1,46 @@
++// swift-tools-version: 6.0
++// AUTO-SCAFFOLDED by react-native spm scaffold — safe to edit & commit via patch-package.
++// AUTO-SCAFFOLDED-VERSION: 22
++// Cache slot: 0.89.1/dual-flavor
++// Edit the contents below if needed and re-run `npx patch-package <dep-name>`
++// to persist across `npm install`. To regenerate from the podspec, remove
++// this file (or just this marker) and re-run `npx react-native spm scaffold`.
++//
++// Package references are plain relative paths, computed when this file was
++// scaffolded. They stay correct because the file is re-scaffolded per app
++// and cache slot, and any node_modules relayout reinstalls this package
++// (dropping the file) anyway.
++
++import PackageDescription
++
++let package = Package(
++    name: "react-native-config",
++    platforms: [.iOS("15.1")],
++    products: [
++        .library(name: "react-native-config", targets: ["react-native-config"]),
++    ],
++    dependencies: [
++        .package(name: "ReactNative", path: "../../../../xcframeworks"),
++        .package(name: "React-GeneratedCode", path: "../../../ios"),
++    ],
++    targets: [
++        .target(
++            name: "react-native-config",
++            dependencies: [.product(name: "ReactHeaders", package: "ReactNative"), .product(name: "ReactNativeHeaders", package: "ReactNative"), .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"), .product(name: "ReactAppHeaders", package: "React-GeneratedCode")],
++            path: ".",
++            exclude: ["ReactNativeConfig.xcodeproj"],
++            sources: [
++                "ios/ReactNativeConfig/GeneratedDotEnv.m",
++                "ios/ReactNativeConfig/RNCConfig.h",
++                "ios/ReactNativeConfig/RNCConfig.m",
++                "ios/ReactNativeConfig/RNCConfigModule.h",
++                "ios/ReactNativeConfig/RNCConfigModule.mm",
++            ],
++            publicHeadersPath: "ios",
++            cSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("ios/ReactNativeConfig"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"])],
++            cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("ios/ReactNativeConfig"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
++            linkerSettings: [.linkedFramework("UIKit"), .linkedFramework("Foundation"), .linkedFramework("CoreGraphics")]
++        ),
++    ],
++    cxxLanguageStandard: .cxx20
++)
+diff --git a/node_modules/react-native-config/ios/ReactNativeConfig.xcodeproj/project.pbxproj b/node_modules/react-native-config/ReactNativeConfig.xcodeproj/project.pbxproj
+similarity index 100%
+rename from node_modules/react-native-config/ios/ReactNativeConfig.xcodeproj/project.pbxproj
+rename to node_modules/react-native-config/ReactNativeConfig.xcodeproj/project.pbxproj
+diff --git a/node_modules/react-native-config/ios/ReactNativeConfig.xcodeproj/project.xcworkspace/contents.xcworkspacedata b/node_modules/react-native-config/ReactNativeConfig.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+similarity index 100%
+rename from node_modules/react-native-config/ios/ReactNativeConfig.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+rename to node_modules/react-native-config/ReactNativeConfig.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+diff --git a/node_modules/react-native-config/ios/ReactNativeConfig/RNCConfigModule.h b/node_modules/react-native-config/ios/ReactNativeConfig/RNCConfigModule.h
+index 5341aca..36102f4 100644
+--- a/node_modules/react-native-config/ios/ReactNativeConfig/RNCConfigModule.h
++++ b/node_modules/react-native-config/ios/ReactNativeConfig/RNCConfigModule.h
+@@ -1,7 +1,9 @@
+ #ifdef RCT_NEW_ARCH_ENABLED
+-#import "RNCConfigSpec.h"
++
++#import <RNCConfigSpec/RNCConfigSpec.h>
+ 
+ @interface RNCConfigModule : NSObject <NativeConfigModuleSpec>
++
+ #else
+ 
+ #if __has_include(<React/RCTBridgeModule.h>)
+@@ -13,7 +15,8 @@
+ #endif
+ 
+ @interface RNCConfigModule : NSObject <RCTBridgeModule>
+-#endif // RCT_NEW_ARCH_ENABLED
++
++#endif
+ 
+ + (NSDictionary *)env;
+ + (NSString *)envFor: (NSString *)key;
+diff --git a/node_modules/react-native-config/package.json b/node_modules/react-native-config/package.json
+index cab3af2..b42f628 100644
+--- a/node_modules/react-native-config/package.json
++++ b/node_modules/react-native-config/package.json
+@@ -82,5 +82,8 @@
+       "outputDirectory": "./windows/codegen",
+       "separateDataTypes": true
+     }
++  },
++  "swiftpmConfig": {
++    "name": "react-native-config"
+   }
+ }
+diff --git a/node_modules/react-native-config/react-native-spm-prefix.h b/node_modules/react-native-config/react-native-spm-prefix.h
+new file mode 100644
+index 0000000..af5cea0
+--- /dev/null
++++ b/node_modules/react-native-config/react-native-spm-prefix.h
+@@ -0,0 +1,10 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — mirrors CocoaPods' default
++// prefix header so ObjC sources that rely on an implicit Foundation/UIKit
++// import compile under SPM (which has no prefix-header mechanism). Safe to
++// delete + regenerate via `npx react-native spm scaffold`.
++#ifdef __OBJC__
++#import <Foundation/Foundation.h>
++#if __has_include(<UIKit/UIKit.h>)
++#import <UIKit/UIKit.h>
++#endif
++#endif
