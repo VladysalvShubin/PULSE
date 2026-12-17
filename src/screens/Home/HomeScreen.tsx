@@ -1,21 +1,27 @@
 import React from 'react';
-import {Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet} from 'react-native';
 import {fonts} from '../../theme/typography';
 import PulseIcon from '../../assets/icons/pulse.svg';
 import LinearGradient from 'react-native-linear-gradient';
-
+import GradientText from '../../components/GradientText';
 function HomeScreen() {
   return (
-    <LinearGradient
-      colors={['#283A15', '#151C11', '#080A08']}
-      start={{x: 0, y: 0}}
-      end={{x: 1, y: 1}}
-      locations={[0, 0.5, 1]}
-      style={styles.container}
-    >
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#283A15', '#151C11', '#080A08']}
+        start={{x: 0, y: 0}}
+        end={{x: 1, y: 1}}
+        locations={[0, 0.5, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
       <PulseIcon width={100} height={100} />
 
-      <Text style={styles.title}>PULSE</Text>
+      <GradientText
+        colors={['#E5FF80', '#C8FF00', '#65A30D']}
+        style={styles.title}>
+        PULSE
+      </GradientText>
 
       <Text style={styles.subtitle}>
         Fitness & Activity Tracker
@@ -24,7 +30,7 @@ function HomeScreen() {
       <Text style={styles.description}>
         Build your strength. Track your progress.
       </Text>
-    </LinearGradient>
+    </View>
   );
 }
 
