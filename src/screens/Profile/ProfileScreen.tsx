@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {languages} from '../../localization/i18n';
 import WorkoutNotifications from '../../components/WorkoutNotifications';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
@@ -27,6 +29,7 @@ type DeviceData = Awaited<
 >;
 
 const ProfileScreen = observer(function ProfileScreen() {
+  const {t, i18n} = useTranslation();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -63,7 +66,7 @@ const ProfileScreen = observer(function ProfileScreen() {
 
       if (!result.available) {
         showMessage({
-          message: 'Biometrics unavailable',
+          message: t("Biometrics unavailable"),
           type: 'warning',
         });
         return;
@@ -74,13 +77,13 @@ const ProfileScreen = observer(function ProfileScreen() {
 
       showMessage({
         message: success
-          ? 'Identity confirmed'
-          : 'Verification cancelled',
+          ? t("Identity confirmed")
+          : t("Verification cancelled"),
         type: success ? 'success' : 'warning',
       });
     } catch {
       showMessage({
-        message: 'Biometric verification failed',
+        message: t("Biometric verification failed"),
         type: 'danger',
       });
     }
@@ -91,12 +94,12 @@ const ProfileScreen = observer(function ProfileScreen() {
       await authStore.logout();
 
       showMessage({
-        message: 'Signed out successfully',
+        message: t("Signed out successfully"),
         type: 'success',
       });
     } catch {
       showMessage({
-        message: 'Sign out failed',
+        message: t("Sign out failed"),
         type: 'danger',
       });
     }
@@ -111,12 +114,12 @@ const ProfileScreen = observer(function ProfileScreen() {
       await action();
 
       showMessage({
-        message: 'Preference saved',
+        message: i18n.t('preferenceSaved'),
         type: 'success',
       });
     } catch {
       showMessage({
-        message: 'Could not save preference',
+        message: t("Could not save preference"),
         type: 'danger',
       });
     } finally {
@@ -126,10 +129,10 @@ const ProfileScreen = observer(function ProfileScreen() {
 
   const connectionStatus =
     netInfo.isConnected === null
-      ? 'Checking...'
+      ? t("Checking...")
       : netInfo.isConnected
-        ? 'Connected'
-        : 'Disconnected';
+        ? t("Connected")
+        : t("Disconnected");
 
   return (
     <SafeAreaView
@@ -142,7 +145,7 @@ const ProfileScreen = observer(function ProfileScreen() {
         }}
         showsVerticalScrollIndicator={false}>
 
-        <Text style={globalStyles.heading}>Profile</Text>
+        <Text style={globalStyles.heading}>{t('profile')}</Text>
 
         <View style={globalStyles.card}>
           <Text style={globalStyles.text}>
@@ -158,10 +161,10 @@ const ProfileScreen = observer(function ProfileScreen() {
           style={globalStyles.card}
           onPress={handleBiometrics}>
           <Text style={globalStyles.text}>
-            Biometric verification
+            {t("Biometric verification")}
           </Text>
           <Text style={globalStyles.secondary}>
-            Test Face ID or Touch ID
+            {t("Test Face ID or Touch ID")}
           </Text>
         </Pressable>
 
@@ -174,10 +177,10 @@ const ProfileScreen = observer(function ProfileScreen() {
             )
           }>
           <Text style={globalStyles.text}>
-            Theme preference
+            {t('theme')}
           </Text>
           <Text style={globalStyles.secondary}>
-            {settingsStore.theme}
+            {t(settingsStore.theme)}
           </Text>
         </Pressable>
 
@@ -189,7 +192,7 @@ const ProfileScreen = observer(function ProfileScreen() {
               justifyContent: 'space-between',
             }}>
             <Text style={globalStyles.text}>
-              Notifications
+              {t('notifications')}
             </Text>
 
             <Switch
@@ -210,7 +213,7 @@ const ProfileScreen = observer(function ProfileScreen() {
 
         <View style={globalStyles.card}>
           <Text style={globalStyles.text}>
-            Network connection
+            {t("Network connection")}
           </Text>
 
           <Text
@@ -225,16 +228,16 @@ const ProfileScreen = observer(function ProfileScreen() {
           </Text>
 
           <Text style={globalStyles.secondary}>
-            Type: {netInfo.type}
+            {t("Type:")} {t(netInfo.type, {defaultValue: netInfo.type})}
           </Text>
 
           <Text style={globalStyles.secondary}>
-            Internet: {
+            {t("Internet:")} {
               netInfo.isInternetReachable === null
-                ? 'Checking...'
+                ? t("Checking...")
                 : netInfo.isInternetReachable
-                  ? 'Available'
-                  : 'Unavailable'
+                  ? t("Available")
+                  : t("Unavailable")
             }
           </Text>
         </View>
@@ -244,42 +247,42 @@ const ProfileScreen = observer(function ProfileScreen() {
             globalStyles.text,
             {marginBottom: 8},
           ]}>
-            Device information
+            {t("Device information")}
           </Text>
 
           {device ? (
             <>
               <Text style={globalStyles.secondary}>
-                Brand: {device.brand}
+                {t("Brand:")} {device.brand}
               </Text>
               <Text style={globalStyles.secondary}>
-                Model: {device.model}
+                {t("Model:")} {device.model}
               </Text>
               <Text style={globalStyles.secondary}>
-                OS: {device.systemName} {device.systemVersion}
+                {t("OS:")} {device.systemName} {device.systemVersion}
               </Text>
               <Text style={globalStyles.secondary}>
-                App version: {device.appVersion}
+                {t("App version:")} {device.appVersion}
               </Text>
               <Text style={globalStyles.secondary}>
-                Build: {device.buildNumber}
+                {t("Build:")} {device.buildNumber}
               </Text>
               <Text style={globalStyles.secondary}>
-                Simulator: {device.isEmulator ? 'Yes' : 'No'}
+                {t("Simulator:")} {device.isEmulator ? t("Yes") : t("No")}
               </Text>
               <Text style={globalStyles.secondary}>
-                Battery: {
+                {t("Battery:")} {
                   device.batteryLevel >= 0
                     ? `${Math.round(device.batteryLevel * 100)}%`
-                    : 'Unavailable'
+                    : t("Unavailable")
                 }
               </Text>
             </>
           ) : (
             <Text style={globalStyles.secondary}>
               {deviceError
-                ? 'Device information unavailable'
-                : 'Loading device information...'}
+                ? t("Device information unavailable")
+                : t("Loading device information...")}
             </Text>
           )}
         </View>
@@ -289,7 +292,7 @@ const ProfileScreen = observer(function ProfileScreen() {
             {appConfig.name} {appConfig.version}
           </Text>
           <Text style={globalStyles.secondary}>
-            Environment: {appConfig.environment}
+            {t("Environment:")} {appConfig.environment}
           </Text>
           <Text style={globalStyles.secondary}>
             API: {appConfig.apiUrl}
@@ -301,12 +304,61 @@ const ProfileScreen = observer(function ProfileScreen() {
           style={globalStyles.card}
           onPress={() => navigation.navigate('Contacts')}>
           <Text style={globalStyles.text}>
-            Invite friends
+            {t("Invite friends")}
           </Text>
           <Text style={globalStyles.secondary}>
-            Find contacts and share an invitation
+            {t("Find contacts and share an invitation")}
           </Text>
         </Pressable>
+
+        <View style={globalStyles.card}>
+          <Text style={globalStyles.text}>
+            {t('language')}
+          </Text>
+
+          <View style={{
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: 8,
+            marginTop: 12,
+          }}>
+            {languages.map(language => {
+              const selected =
+                settingsStore.language === language.code;
+
+              return (
+                <Pressable
+                  key={language.code}
+                  disabled={busy}
+                  onPress={() =>
+                    updateSetting(() =>
+                      settingsStore.setLanguage(language.code),
+                    )
+                  }
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    borderWidth: 1,
+                    borderColor: selected
+                      ? colors.primary
+                      : colors.border,
+                    backgroundColor: selected
+                      ? colors.primary
+                      : colors.background,
+                  }}>
+                  <Text style={{
+                    color: selected
+                      ? colors.buttonText
+                      : colors.text,
+                    fontWeight: '600',
+                  }}>
+                    {language.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
 
         <WorkoutNotifications />
 
@@ -322,7 +374,7 @@ const ProfileScreen = observer(function ProfileScreen() {
               textAlign: 'center',
               fontWeight: 'bold',
             }}>
-            Sign out
+            {t('signOut')}
           </Text>
         </Pressable>
       </ScrollView>

@@ -1,3 +1,4 @@
+import i18n from '../localization/i18n';
 import {
   launchCamera,
   launchImageLibrary,
@@ -24,7 +25,7 @@ export const cameraService = {
     const granted = await permissionService.requestCamera();
 
     if (!granted) {
-      throw new Error('Camera permission is required');
+      throw new Error(i18n.t("Camera permission is required"));
     }
 
     return getAsset(
@@ -40,14 +41,14 @@ export const cameraService = {
     const cameraGranted = await permissionService.requestCamera();
 
     if (!cameraGranted) {
-      throw new Error('Camera permission is required');
+      throw new Error(i18n.t("Camera permission is required"));
     }
 
     const microphoneGranted =
       await permissionService.requestMicrophone();
 
     if (!microphoneGranted) {
-      throw new Error('Microphone permission is required');
+      throw new Error(i18n.t("Microphone permission is required"));
     }
 
     return getAsset(

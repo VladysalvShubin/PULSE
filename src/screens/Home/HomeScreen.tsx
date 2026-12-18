@@ -1,3 +1,6 @@
+import {useTranslation} from 'react-i18next';
+import {settingsStore} from '../../stores/SettingsStore';
+import {observer} from 'mobx-react-lite';
 import React from 'react';
 import {
   View,
@@ -27,6 +30,10 @@ import GradientText from '../../components/GradientText';
 const WalkthroughView = walkthroughable(View);
 
 function HomeScreen() {
+  const {t} = useTranslation();
+  const styles = createStyles();
+  const isDark = settingsStore.theme === 'dark';
+
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -35,7 +42,9 @@ function HomeScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#283A15', '#151C11', '#080A08']}
+        colors={isDark
+          ? ['#283A15', '#151C11', '#080A08']
+          : ['#E4EFCB', '#F5F7F2', '#FFFFFF']}
         start={{x: 0, y: 0}}
         end={{x: 1, y: 1}}
         locations={[0, 0.5, 1]}
@@ -55,49 +64,50 @@ function HomeScreen() {
           }}>
 
           <CopilotStep
-            text="Welcome to PULSE, your personal fitness and activity tracker."
+            text={t("Welcome to PULSE, your personal fitness and activity tracker.")}
             order={1}
             name="welcome">
             <WalkthroughView style={styles.hero}>
               <PulseIcon width={90} height={90} />
 
               <GradientText
-                colors={['#E5FF80', '#C8FF00', '#65A30D']}
+                colors={isDark
+                  ? ['#E5FF80', '#C8FF00', '#65A30D']
+                  : ['#84A800', '#527800', '#365300']}
                 style={styles.title}>
                 PULSE
               </GradientText>
 
               <Text style={styles.subtitle}>
-                Fitness & Activity Tracker
+                {t("Fitness & Activity Tracker")}
               </Text>
 
               <Text style={styles.description}>
-                Build your strength. Track your progress.
+                {t("Build your strength. Track your progress.")}
               </Text>
             </WalkthroughView>
           </CopilotStep>
 
           <CopilotStep
-            text="Explore workouts, track your outdoor activity and monitor your progress."
+            text={t("Explore workouts, track your outdoor activity and monitor your progress.")}
             order={2}
             name="overview">
             <WalkthroughView style={globalStyles.card}>
               <Text style={globalStyles.text}>
-                Your fitness journey
+                {t("Your fitness journey")}
               </Text>
 
               <Text style={[
                 globalStyles.secondary,
                 {marginTop: 8},
               ]}>
-                Train consistently, stay active and build
-                healthy habits.
+                {t("Train consistently, stay active and build healthy habits.")}
               </Text>
             </WalkthroughView>
           </CopilotStep>
 
           <CopilotStep
-            text="Read fitness guides and discover useful training and recovery tips."
+            text={t("Read fitness guides and discover useful training and recovery tips.")}
             order={3}
             name="articles">
             <WalkthroughView>
@@ -105,7 +115,7 @@ function HomeScreen() {
                 globalStyles.heading,
                 {fontSize: 24, marginTop: 12},
               ]}>
-                Fitness guides
+                {t("Fitness guides")}
               </Text>
 
               {articles.map(article => (
@@ -122,18 +132,18 @@ function HomeScreen() {
                     fontSize: 12,
                     marginBottom: 8,
                   }}>
-                    {article.category}
+                    {t(article.category)}
                   </Text>
 
                   <Text style={globalStyles.text}>
-                    {article.title}
+                    {t(article.title)}
                   </Text>
 
                   <Text style={[
                     globalStyles.secondary,
                     {marginTop: 8},
                   ]}>
-                    Read article →
+                    {t("Read article →")}
                   </Text>
                 </Pressable>
               ))}
@@ -146,7 +156,7 @@ function HomeScreen() {
             }}
             style={styles.tutorialButton}>
             <Text style={styles.tutorialText}>
-              Take a quick tour
+              {t("Take a quick tour")}
             </Text>
           </Pressable>
 
@@ -156,10 +166,10 @@ function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#101210',
+    backgroundColor: colors.background,
   },
 
   hero: {
@@ -171,21 +181,21 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fonts.headingBold,
     fontSize: 64,
-    color: '#C8FF00',
+    color: colors.primary,
     letterSpacing: 4,
   },
 
   subtitle: {
     fontFamily: fonts.medium,
     fontSize: 16,
-    color: '#FFFFFF',
+    color: colors.text,
     marginTop: 8,
   },
 
   description: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: '#909090',
+    color: colors.secondary,
     marginTop: 8,
   },
 
@@ -204,4 +214,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HomeScreen;
+export default observer(HomeScreen);

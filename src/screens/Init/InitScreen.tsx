@@ -1,3 +1,4 @@
+import {observer} from 'mobx-react-lite';
 import React, {useEffect} from 'react';
 import {
   View,
@@ -14,7 +15,8 @@ import {colors} from '../../theme/globalStyles';
 import {fonts} from '../../theme/typography';
 import PulseIcon from '../../assets/icons/pulse.svg';
 
-export default function InitScreen() {
+function InitScreen() {
+  const styles = createStyles();
   useEffect(() => {
     async function initialize() {
       try {
@@ -48,7 +50,7 @@ export default function InitScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
@@ -65,3 +67,4 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
 });
+export default observer(InitScreen);

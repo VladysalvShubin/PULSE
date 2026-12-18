@@ -1,3 +1,4 @@
+import i18n from '../localization/i18n';
 import Share from 'react-native-share';
 
 export const shareService = {
@@ -14,9 +15,9 @@ export const shareService = {
     const remainingSeconds = seconds % 60;
 
     const message =
-      `My PULSE workout!\n` +
-      `Distance: ${(distance / 1000).toFixed(2)} km\n` +
-      `Duration: ${minutes}m ${remainingSeconds}s`;
+      i18n.t("My PULSE workout!") + "\n" +
+      i18n.t("Distance:") + " " + (distance / 1000).toFixed(2) + " " + i18n.t("km") + "\n" +
+      i18n.t("Duration:") + " " + minutes + " " + i18n.t("min") + " " + remainingSeconds + " " + i18n.t("sec");
 
     return this.shareText(message);
   },

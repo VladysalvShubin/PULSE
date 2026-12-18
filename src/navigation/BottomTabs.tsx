@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {BottomTabParamList} from './types';
@@ -12,7 +14,8 @@ import ProfileScreen from '../screens/Profile/ProfileScreen';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
-export default function BottomTabs() {
+function BottomTabs() {
+  const {t} = useTranslation();
   return (
     <Tab.Navigator
       screenOptions={({route}) => ({
@@ -30,11 +33,12 @@ export default function BottomTabs() {
           <TabIcon name={route.name} color={color} size={size} />
         ),
       })}>
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Workouts" component={WorkoutsScreen} />
-      <Tab.Screen name="Activity" component={ActivityScreen} />
-      <Tab.Screen name="Progress" component={ProgressScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
+      <Tab.Screen options={{title: t('home')}} name="Home" component={HomeScreen} />
+      <Tab.Screen options={{title: t('workouts')}} name="Workouts" component={WorkoutsScreen} />
+      <Tab.Screen options={{title: t('activity')}} name="Activity" component={ActivityScreen} />
+      <Tab.Screen options={{title: t('progress')}} name="Progress" component={ProgressScreen} />
+      <Tab.Screen options={{title: t('profile')}} name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
   );
 }
+export default observer(BottomTabs);

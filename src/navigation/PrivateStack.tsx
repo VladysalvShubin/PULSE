@@ -1,3 +1,6 @@
+import {useTranslation} from 'react-i18next';
+import {settingsStore} from '../stores/SettingsStore';
+import {observer} from 'mobx-react-lite';
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
@@ -13,11 +16,12 @@ import ContactsScreen from '../screens/Contacts/ContactsScreen';
 const Stack =
   createNativeStackNavigator<RootStackParamList>();
 
-export default function PrivateStack() {
+function PrivateStack() {
+  const {t} = useTranslation();
   return (
     <Stack.Navigator
       screenOptions={{
-        statusBarStyle: 'light',
+        statusBarStyle: settingsStore.theme === 'dark' ? 'light' : 'dark',
         headerStyle: {
           backgroundColor: colors.background,
         },
@@ -36,29 +40,31 @@ export default function PrivateStack() {
       <Stack.Screen
         name="WorkoutDetails"
         component={WorkoutDetailsScreen}
-        options={{title: 'Workout Details'}}
+        options={{title: t("Workout Details")}}
       />
 
       <Stack.Screen
         name="ArticleDetails"
         component={ArticleDetailsScreen}
-        options={{title: 'Fitness Guide'}}
+        options={{title: t("Fitness Guide")}}
       />
 
       <Stack.Screen
         name="WebArticle"
         component={WebArticleScreen}
         options={({route}) => ({
-          title: route.params.title,
+          title: t(route.params.title, {defaultValue: route.params.title}),
         })}
       />
 
       <Stack.Screen
         name="Contacts"
         component={ContactsScreen}
-        options={{title: 'Invite Friends'}}
+        options={{title: t("Invite Friends")}}
       />
 
     </Stack.Navigator>
   );
 }
+
+export default observer(PrivateStack);

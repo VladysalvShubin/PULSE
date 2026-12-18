@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React, {useState} from 'react';
 import {
   Text,
@@ -17,7 +19,8 @@ type Contact = Awaited<
   ReturnType<typeof contactsService.getContacts>
 >[number];
 
-export default function ContactsScreen() {
+function ContactsScreen() {
+  const {t} = useTranslation();
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -30,7 +33,7 @@ export default function ContactsScreen() {
 
       if (!granted) {
         showMessage({
-          message: 'Contacts access required',
+          message: t("Contacts access required"),
           type: 'warning',
         });
         return;
@@ -42,12 +45,12 @@ export default function ContactsScreen() {
       setLoaded(true);
 
       showMessage({
-        message: 'Contacts loaded',
+        message: t("Contacts loaded"),
         type: 'success',
       });
     } catch {
       showMessage({
-        message: 'Could not load contacts',
+        message: t("Could not load contacts"),
         type: 'danger',
       });
     } finally {
@@ -58,12 +61,11 @@ export default function ContactsScreen() {
   async function invite(contact: Contact) {
     try {
       await shareService.shareText(
-        `Hey ${contact.givenName || 'friend'}! ` +
-        `Join me on my fitness journey with PULSE!`,
+        t("Hey {{name}}! Join me on my fitness journey with PULSE!", {name: contact.givenName || t("friend")}),
       );
     } catch {
       showMessage({
-        message: 'Could not share invitation',
+        message: t("Could not share invitation"),
         type: 'danger',
       });
     }
@@ -75,14 +77,14 @@ export default function ContactsScreen() {
       style={globalStyles.screen}>
 
       <Text style={globalStyles.heading}>
-        Train together
+        {t("Train together")}
       </Text>
 
       <Text style={[
         globalStyles.secondary,
         {marginBottom: 16},
       ]}>
-        Invite your friends to join your fitness journey.
+        {t("Invite your friends to join your fitness journey.")}
       </Text>
 
       <Pressable
@@ -95,15 +97,15 @@ export default function ContactsScreen() {
           marginBottom: 16,
         }}>
         <Text style={{
-          color: '#101210',
+          color: colors.buttonText,
           textAlign: 'center',
           fontWeight: 'bold',
         }}>
           {loading
-            ? 'Loading...'
+            ? t("Loading...")
             : loaded
-              ? 'Refresh contacts'
-              : 'Load contacts'}
+              ? t("Refresh contacts")
+              : t("Load contacts")}
         </Text>
       </Pressable>
 
@@ -116,8 +118,8 @@ export default function ContactsScreen() {
           ListEmptyComponent={
             <Text style={globalStyles.secondary}>
               {loaded
-                ? 'No contacts found'
-                : 'Allow access to view your contacts'}
+                ? t("No contacts found")
+                : t("Allow access to view your contacts")}
             </Text>
           }
           renderItem={({item}) => (
@@ -132,15 +134,15 @@ export default function ContactsScreen() {
                 <View style={{flex: 1}}>
                   <Text style={globalStyles.text}>
                     {`${item.givenName || ''} ${item.familyName || ''}`.trim()
-                      || 'Unnamed contact'}
+                      || t("Unnamed contact")}
                   </Text>
                   <Text style={globalStyles.secondary}>
-                    {item.phoneNumbers[0]?.number || 'No phone number'}
+                    {item.phoneNumbers[0]?.number || t("No phone number")}
                   </Text>
                 </View>
 
                 <Text style={{color: colors.primary}}>
-                  Invite
+                  {t("Invite")}
                 </Text>
               </View>
             </Pressable>
@@ -150,3 +152,5 @@ export default function ContactsScreen() {
     </SafeAreaView>
   );
 }
+
+export default observer(ContactsScreen);

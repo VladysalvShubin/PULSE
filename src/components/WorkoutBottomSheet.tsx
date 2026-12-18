@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React from 'react';
 import {Text, Pressable} from 'react-native';
 import {
@@ -13,11 +15,12 @@ type Props = {
   onDetails: () => void;
 };
 
-export default function WorkoutBottomSheet({
+function WorkoutBottomSheet({
   modalRef,
   workout,
   onDetails,
 }: Props) {
+  const {t} = useTranslation();
   return (
     <BottomSheetModal
       ref={modalRef}
@@ -29,15 +32,15 @@ export default function WorkoutBottomSheet({
         {workout && (
           <>
             <Text style={globalStyles.heading}>
-              {workout.title}
+              {t(workout.title)}
             </Text>
 
             <Text style={globalStyles.secondary}>
-              {workout.duration} min · {workout.difficulty}
+              {workout.duration} {t("min")} · {t(workout.difficulty)}
             </Text>
 
             <Text style={[globalStyles.text, {marginTop: 16}]}>
-              {workout.description}
+              {t(workout.description)}
             </Text>
 
             <Pressable
@@ -49,7 +52,7 @@ export default function WorkoutBottomSheet({
                 marginTop: 20,
               }}>
               <Text style={{textAlign: 'center', fontWeight: 'bold'}}>
-                View workout
+                {t("View workout")}
               </Text>
             </Pressable>
           </>
@@ -58,3 +61,4 @@ export default function WorkoutBottomSheet({
     </BottomSheetModal>
   );
 }
+export default observer(WorkoutBottomSheet);

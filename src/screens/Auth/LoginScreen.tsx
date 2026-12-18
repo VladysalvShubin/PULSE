@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React, {useState} from 'react';
 import {
   View,
@@ -13,7 +15,9 @@ import {colors} from '../../theme/globalStyles';
 import {fonts} from '../../theme/typography';
 import PulseIcon from '../../assets/icons/pulse.svg';
 
-export default function LoginScreen() {
+function LoginScreen() {
+  const {t} = useTranslation();
+  const styles = createStyles();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -25,14 +29,14 @@ export default function LoginScreen() {
       await authStore.login(email.trim(), password);
 
       showMessage({
-        message: 'Welcome to PULSE!',
+        message: t("Welcome to PULSE!"),
         type: 'success',
       });
     } catch (error) {
       showMessage({
-        message: 'Login failed',
+        message: t("Login failed"),
         description:
-          error instanceof Error ? error.message : 'Try again',
+          error instanceof Error ? error.message : t("Try again"),
         type: 'danger',
       });
     } finally {
@@ -46,11 +50,11 @@ export default function LoginScreen() {
         <PulseIcon width={80} height={80} />
 
         <Text style={styles.title}>PULSE</Text>
-        <Text style={styles.subtitle}>Welcome back, athlete.</Text>
+        <Text style={styles.subtitle}>{t('welcome')}</Text>
 
         <TextInput
           style={styles.input}
-          placeholder="Email address"
+          placeholder={t('email')}
           placeholderTextColor={colors.secondary}
           value={email}
           onChangeText={setEmail}
@@ -61,7 +65,7 @@ export default function LoginScreen() {
 
         <TextInput
           style={styles.input}
-          placeholder="Password"
+          placeholder={t('password')}
           placeholderTextColor={colors.secondary}
           value={password}
           onChangeText={setPassword}
@@ -73,19 +77,19 @@ export default function LoginScreen() {
           onPress={handleLogin}
           disabled={loading}>
           <Text style={styles.buttonText}>
-            {loading ? 'Signing in...' : 'Sign in'}
+            {loading ? t('signingIn') : t('signIn')}
           </Text>
         </Pressable>
 
         <Text style={styles.hint}>
-          Demo access · Use any valid email and 6+ characters
+          {t("Demo access · Use any valid email and 6+ characters")}
         </Text>
       </View>
     </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
@@ -124,7 +128,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   buttonText: {
-    color: colors.background,
+    color: colors.buttonText,
     fontWeight: 'bold',
     textAlign: 'center',
     fontSize: 16,
@@ -136,3 +140,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+export default observer(LoginScreen);

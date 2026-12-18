@@ -1,12 +1,15 @@
 import React from 'react';
+import {useTranslation} from 'react-i18next';
 import {StatusBar} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {BottomSheetModalProvider} from '@gorhom/bottom-sheet';
 import FlashMessage from 'react-native-flash-message';
 import {CopilotProvider} from 'react-native-copilot';
+import {observer} from 'mobx-react-lite';
 
 import RootNavigator from './src/navigation/RootNavigator';
+import {settingsStore} from './src/stores/SettingsStore';
 import {
   colors,
   initializeStyles,
@@ -14,7 +17,8 @@ import {
 
 initializeStyles();
 
-function App() {
+const App = observer(function App() {
+  const {t} = useTranslation();
   return (
     <GestureHandlerRootView
       style={{
@@ -25,13 +29,25 @@ function App() {
         <BottomSheetModalProvider>
           <CopilotProvider
             overlay="svg"
+            labels={{
+              skip: t('Skip'),
+              previous: t('Previous'),
+              next: t('Next'),
+              finish: t('Finish'),
+            }}
             animated
             tooltipStyle={{
               backgroundColor: colors.primary,
               borderRadius: 16,
             }}>
 
-            <StatusBar barStyle="light-content" />
+            <StatusBar
+              barStyle={
+                settingsStore.theme === 'dark'
+                  ? 'light-content'
+                  : 'dark-content'
+              }
+            />
 
             <RootNavigator />
 
@@ -42,6 +58,6 @@ function App() {
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
-}
+});
 
 export default App;

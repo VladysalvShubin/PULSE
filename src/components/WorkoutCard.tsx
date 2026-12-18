@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React from 'react';
 import {Pressable, Text} from 'react-native';
 import Animated, {
@@ -13,7 +15,8 @@ type Props = {
   onPress: () => void;
 };
 
-export default function WorkoutCard({workout, onPress}: Props) {
+function WorkoutCard({workout, onPress}: Props) {
+  const {t} = useTranslation();
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -32,17 +35,18 @@ export default function WorkoutCard({workout, onPress}: Props) {
           scale.value = withSpring(1);
         }}>
         <Text style={globalStyles.text}>
-          {workout.title}
+          {t(workout.title)}
         </Text>
 
         <Text style={globalStyles.secondary}>
-          {workout.category} · {workout.duration} min
+          {t(workout.category)} · {workout.duration} {t("min")}
         </Text>
 
         <Text style={globalStyles.secondary}>
-          {workout.difficulty}
+          {t(workout.difficulty)}
         </Text>
       </Pressable>
     </Animated.View>
   );
 }
+export default observer(WorkoutCard);

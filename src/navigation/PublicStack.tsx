@@ -1,3 +1,4 @@
+import {settingsStore} from '../stores/SettingsStore';
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import LoginScreen from '../screens/Auth/LoginScreen';
@@ -14,7 +15,7 @@ export default function PublicStack() {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-        statusBarStyle: 'light',
+        statusBarStyle: settingsStore.theme === 'dark' ? 'light' : 'dark',
       }}>
       <Stack.Screen
         name="Login"

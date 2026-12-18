@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import ProgressMedia from '../../components/ProgressMedia';
 import React, {useEffect, useState} from 'react';
 import {Text, View, Pressable, ScrollView} from 'react-native';
@@ -13,7 +15,8 @@ import Animated, {
 import {colors, globalStyles} from '../../theme/globalStyles';
 import {permissionService} from '../../services/permissions';
 
-export default function ProgressScreen() {
+function ProgressScreen() {
+  const {t} = useTranslation();
   const progress = useSharedValue(0);
 
   const [cameraStatus, setCameraStatus] =
@@ -41,13 +44,13 @@ export default function ProgressScreen() {
 
       showMessage({
         message: granted
-          ? 'Camera access granted'
-          : 'Camera access unavailable',
+          ? t("Camera access granted")
+          : t("Camera access unavailable"),
         type: granted ? 'success' : 'warning',
       });
     } catch {
       showMessage({
-        message: 'Camera permission error',
+        message: t("Camera permission error"),
         type: 'danger',
       });
     }
@@ -64,13 +67,13 @@ export default function ProgressScreen() {
 
       showMessage({
         message: granted
-          ? 'Microphone access granted'
-          : 'Microphone access unavailable',
+          ? t("Microphone access granted")
+          : t("Microphone access unavailable"),
         type: granted ? 'success' : 'warning',
       });
     } catch {
       showMessage({
-        message: 'Microphone permission error',
+        message: t("Microphone permission error"),
         type: 'danger',
       });
     }
@@ -88,11 +91,11 @@ export default function ProgressScreen() {
           paddingBottom: 20,
         }}>
 
-        <Text style={globalStyles.heading}>Progress</Text>
+        <Text style={globalStyles.heading}>{t("progress")}</Text>
 
         <View style={globalStyles.card}>
           <Text style={globalStyles.secondary}>
-            Weekly goal
+            {t("Weekly goal")}
           </Text>
 
           <Text style={{
@@ -126,20 +129,20 @@ export default function ProgressScreen() {
             globalStyles.secondary,
             {marginTop: 12},
           ]}>
-            Workouts completed
+            {t("Workouts completed")}
           </Text>
         </View>
 
         <View style={globalStyles.card}>
           <Text style={globalStyles.text}>
-            Progress photos and videos
+            {t("Progress photos and videos")}
           </Text>
 
           <Text style={[
             globalStyles.secondary,
             {marginVertical: 12},
           ]}>
-            Manage camera and microphone access.
+            {t("Manage camera and microphone access.")}
           </Text>
 
           <Pressable
@@ -151,11 +154,11 @@ export default function ProgressScreen() {
               marginBottom: 8,
             }}>
             <Text style={{
-              color: '#101210',
+              color: colors.buttonText,
               fontWeight: 'bold',
               textAlign: 'center',
             }}>
-              Request camera access
+              {t("Request camera access")}
             </Text>
           </Pressable>
 
@@ -163,7 +166,7 @@ export default function ProgressScreen() {
             globalStyles.secondary,
             {marginBottom: 16},
           ]}>
-            Camera: {cameraStatus}
+            {t("Camera:")} {t(cameraStatus)}
           </Text>
 
           <Pressable
@@ -175,16 +178,16 @@ export default function ProgressScreen() {
               marginBottom: 8,
             }}>
             <Text style={{
-              color: '#101210',
+              color: colors.buttonText,
               fontWeight: 'bold',
               textAlign: 'center',
             }}>
-              Request microphone access
+              {t("Request microphone access")}
             </Text>
           </Pressable>
 
           <Text style={globalStyles.secondary}>
-            Microphone: {microphoneStatus}
+            {t("Microphone:")} {t(microphoneStatus)}
           </Text>
 
           <Pressable
@@ -193,7 +196,7 @@ export default function ProgressScreen() {
                 await permissionService.openAppSettings();
               } catch {
                 showMessage({
-                  message: 'Could not open settings',
+                  message: t("Could not open settings"),
                   type: 'danger',
                 });
               }
@@ -209,7 +212,7 @@ export default function ProgressScreen() {
               globalStyles.text,
               {textAlign: 'center'},
             ]}>
-              Open app settings
+              {t("Open app settings")}
             </Text>
           </Pressable>
         </View>
@@ -218,3 +221,4 @@ export default function ProgressScreen() {
     </SafeAreaView>
   );
 }
+export default observer(ProgressScreen);

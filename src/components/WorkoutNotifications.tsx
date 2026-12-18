@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React, {useEffect, useState} from 'react';
 import {View, Text, Pressable} from 'react-native';
 import {showMessage} from 'react-native-flash-message';
@@ -6,7 +8,8 @@ import {notificationService} from '../services/notifications';
 import {colors, globalStyles} from '../theme/globalStyles';
 import {settingsStore} from '../stores/SettingsStore';
 
-export default function WorkoutNotifications() {
+function WorkoutNotifications() {
+  const {t} = useTranslation();
   const [status, setStatus] = useState('Not checked');
   const [busy, setBusy] = useState(false);
   const [reminderId, setReminderId] = useState<number | null>(null);
@@ -28,7 +31,7 @@ export default function WorkoutNotifications() {
         !settingsStore.notificationsEnabled
       ) {
         showMessage({
-          message: 'Enable notifications in your preferences first',
+          message: t("Enable notifications in your preferences first"),
           type: 'warning',
         });
         return;
@@ -40,7 +43,7 @@ export default function WorkoutNotifications() {
 
       if (!granted) {
         showMessage({
-          message: 'Notification permission required',
+          message: t("Notification permission required"),
           type: 'warning',
         });
         return;
@@ -59,14 +62,14 @@ export default function WorkoutNotifications() {
         setReminderId(id);
 
         showMessage({
-          message: 'Reminder scheduled in 10 seconds',
+          message: t("Reminder scheduled in 10 seconds"),
           type: 'success',
         });
       }
 
       if (action === 'permission') {
         showMessage({
-          message: 'Notification permission granted',
+          message: t("Notification permission granted"),
           type: 'success',
         });
       }
@@ -74,7 +77,7 @@ export default function WorkoutNotifications() {
       console.error('Notification error:', error);
 
       showMessage({
-        message: 'Notification action failed',
+        message: t("Notification action failed"),
         description:
           error instanceof Error
             ? error.message
@@ -96,11 +99,11 @@ export default function WorkoutNotifications() {
   return (
     <View style={globalStyles.card}>
       <Text style={globalStyles.text}>
-        Workout reminders
+        {t("Workout reminders")}
       </Text>
 
       <Text style={[globalStyles.secondary, {marginVertical: 8}]}>
-        Permission: {status}
+        {t("Permission:")} {t(status)}
       </Text>
 
       {actions.map(item => (
@@ -122,7 +125,7 @@ export default function WorkoutNotifications() {
               textAlign: 'center',
               fontWeight: '600',
             }}>
-            {item.title}
+            {t(item.title)}
           </Text>
         </Pressable>
       ))}
@@ -138,10 +141,12 @@ export default function WorkoutNotifications() {
             color: colors.secondary,
             textAlign: 'center',
           }}>
-            Cancel reminder
+            {t("Cancel reminder")}
           </Text>
         </Pressable>
       )}
     </View>
   );
 }
+
+export default observer(WorkoutNotifications);

@@ -1,3 +1,4 @@
+import {observer} from 'mobx-react-lite';
 import React from 'react';
 import {ActivityIndicator, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -12,7 +13,7 @@ type Props = NativeStackScreenProps<
   'WebArticle'
 >;
 
-export default function WebArticleScreen({route}: Props) {
+function WebArticleScreen({route}: Props) {
   return (
     <SafeAreaView
       edges={['left', 'right', 'bottom']}
@@ -42,3 +43,5 @@ export default function WebArticleScreen({route}: Props) {
     </SafeAreaView>
   );
 }
+
+export default observer(WebArticleScreen);

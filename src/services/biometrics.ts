@@ -1,3 +1,4 @@
+import i18n from '../localization/i18n';
 import ReactNativeBiometrics from 'react-native-biometrics';
 
 const biometrics = new ReactNativeBiometrics();
@@ -9,8 +10,8 @@ export const biometricService = {
 
   async authenticate() {
     const result = await biometrics.simplePrompt({
-      promptMessage: 'Unlock PULSE',
-      cancelButtonText: 'Cancel',
+      promptMessage: i18n.t("Unlock PULSE"),
+      cancelButtonText: i18n.t("Cancel"),
     });
 
     return result.success;

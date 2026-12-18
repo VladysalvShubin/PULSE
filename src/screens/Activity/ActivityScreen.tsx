@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React, {useEffect, useRef, useState} from 'react';
 import {
   SectionList,
@@ -18,7 +20,8 @@ import {
 import {shareService} from '../../services/share';
 import {clipboardService} from '../../services/clipboard';
 
-export default function ActivityScreen() {
+function ActivityScreen() {
+  const {t} = useTranslation();
   const [tracking, setTracking] = useState(false);
   const [starting, setStarting] = useState(false);
   const [position, setPosition] =
@@ -61,7 +64,7 @@ export default function ActivityScreen() {
 
       if (!granted) {
         showMessage({
-          message: 'Location permission required',
+          message: t("Location permission required"),
           type: 'warning',
         });
         return;
@@ -101,7 +104,7 @@ export default function ActivityScreen() {
         },
         message => {
           showMessage({
-            message: 'Location error',
+            message: t("Location error"),
             description: message,
             type: 'warning',
           });
@@ -111,12 +114,12 @@ export default function ActivityScreen() {
       setTracking(true);
 
       showMessage({
-        message: 'Workout tracking started',
+        message: t("Workout tracking started"),
         type: 'success',
       });
     } catch {
       showMessage({
-        message: 'Could not start tracking',
+        message: t("Could not start tracking"),
         type: 'danger',
       });
     } finally {
@@ -137,7 +140,7 @@ export default function ActivityScreen() {
     setTracking(false);
 
     showMessage({
-      message: 'Workout tracking stopped',
+      message: t("Workout tracking stopped"),
       type: 'success',
     });
   }
@@ -146,16 +149,16 @@ export default function ActivityScreen() {
   const remainingSeconds = seconds % 60;
 
   const workoutSummary =
-    `My PULSE workout!\n` +
-    `Distance: ${(distance / 1000).toFixed(2)} km\n` +
-    `Duration: ${minutes}m ${remainingSeconds}s`;
+    t("My PULSE workout!") + "\n" +
+    t("Distance:") + " " + (distance / 1000).toFixed(2) + " " + t("km") + "\n" +
+    t("Duration:") + " " + minutes + " " + t("min") + " " + remainingSeconds + " " + t("sec");
 
   async function handleShare() {
     try {
       await shareService.shareWorkout(distance, seconds);
     } catch {
       showMessage({
-        message: 'Could not share workout',
+        message: t("Could not share workout"),
         type: 'danger',
       });
     }
@@ -165,7 +168,7 @@ export default function ActivityScreen() {
     clipboardService.copy(workoutSummary);
 
     showMessage({
-      message: 'Workout result copied',
+      message: t("Workout result copied"),
       type: 'success',
     });
   }
@@ -176,12 +179,12 @@ export default function ActivityScreen() {
       setPastedText(text);
 
       showMessage({
-        message: text ? 'Text pasted' : 'Clipboard is empty',
+        message: text ? t("Text pasted") : t("Clipboard is empty"),
         type: text ? 'success' : 'warning',
       });
     } catch {
       showMessage({
-        message: 'Could not read clipboard',
+        message: t("Could not read clipboard"),
         type: 'danger',
       });
     }
@@ -192,10 +195,11 @@ export default function ActivityScreen() {
       edges={['top', 'left', 'right']}
       style={globalStyles.screen}>
 
-      <Text style={globalStyles.heading}>Activity</Text>
+      <Text style={globalStyles.heading}>{t("activity")}</Text>
 
       <SectionList
         sections={activities}
+        extraData={t}
         keyExtractor={item => item.id}
         stickySectionHeadersEnabled={false}
         showsVerticalScrollIndicator={false}
@@ -203,7 +207,7 @@ export default function ActivityScreen() {
           <View>
             <View style={globalStyles.card}>
               <Text style={globalStyles.text}>
-                Outdoor workout
+                {t("Outdoor workout")}
               </Text>
 
               <Text style={{
@@ -212,7 +216,7 @@ export default function ActivityScreen() {
                 fontWeight: 'bold',
                 marginTop: 12,
               }}>
-                {(distance / 1000).toFixed(2)} km
+                {(distance / 1000).toFixed(2)} {t("km")}
               </Text>
 
               <Text style={[
@@ -227,24 +231,24 @@ export default function ActivityScreen() {
                 GPS: {
                   tracking
                     ? position
-                      ? 'Active'
-                      : 'Searching...'
-                    : 'Inactive'
+                      ? t("Active")
+                      : t("Searching...")
+                    : t("Inactive")
                 }
               </Text>
 
               {position && (
                 <>
                   <Text style={globalStyles.secondary}>
-                    Latitude: {position.latitude.toFixed(5)}
+                    {t("Latitude:")} {position.latitude.toFixed(5)}
                   </Text>
 
                   <Text style={globalStyles.secondary}>
-                    Longitude: {position.longitude.toFixed(5)}
+                    {t("Longitude:")} {position.longitude.toFixed(5)}
                   </Text>
 
                   <Text style={globalStyles.secondary}>
-                    Accuracy: {Math.round(position.accuracy)} m
+                    {t("Accuracy:")} {Math.round(position.accuracy)} {t("m")}
                   </Text>
                 </>
               )}
@@ -263,15 +267,15 @@ export default function ActivityScreen() {
                   marginTop: 16,
                 }}>
                 <Text style={{
-                  color: tracking ? '#FFFFFF' : '#101210',
+                  color: tracking ? '#FFFFFF' : colors.buttonText,
                   fontWeight: 'bold',
                   textAlign: 'center',
                 }}>
                   {starting
-                    ? 'Starting...'
+                    ? t("Starting...")
                     : tracking
-                      ? 'Stop workout'
-                      : 'Start workout'}
+                      ? t("Stop workout")
+                      : t("Start workout")}
                 </Text>
               </Pressable>
             </View>
@@ -281,7 +285,7 @@ export default function ActivityScreen() {
                 globalStyles.text,
                 {marginBottom: 12},
               ]}>
-                Share your progress
+                {t("Share your progress")}
               </Text>
 
               <Pressable
@@ -293,11 +297,11 @@ export default function ActivityScreen() {
                   marginBottom: 10,
                 }}>
                 <Text style={{
-                  color: '#101210',
+                  color: colors.buttonText,
                   fontWeight: 'bold',
                   textAlign: 'center',
                 }}>
-                  Share result
+                  {t("Share result")}
                 </Text>
               </Pressable>
 
@@ -314,7 +318,7 @@ export default function ActivityScreen() {
                   color: colors.primary,
                   textAlign: 'center',
                 }}>
-                  Copy result
+                  {t("Copy result")}
                 </Text>
               </Pressable>
 
@@ -330,7 +334,7 @@ export default function ActivityScreen() {
                   color: colors.text,
                   textAlign: 'center',
                 }}>
-                  Paste text
+                  {t("Paste text")}
                 </Text>
               </Pressable>
 
@@ -350,17 +354,17 @@ export default function ActivityScreen() {
             globalStyles.secondary,
             {marginBottom: 12, marginTop: 8},
           ]}>
-            {section.title}
+            {t(section.title)}
           </Text>
         )}
         renderItem={({item}) => (
           <View style={globalStyles.card}>
             <Text style={globalStyles.text}>
-              {item.name}
+              {t(item.name)}
             </Text>
 
             <Text style={globalStyles.secondary}>
-              {item.duration} min
+              {item.duration} {t("min")}
             </Text>
           </View>
         )}
@@ -369,3 +373,5 @@ export default function ActivityScreen() {
     </SafeAreaView>
   );
 }
+
+export default observer(ActivityScreen);

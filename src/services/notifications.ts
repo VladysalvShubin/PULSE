@@ -1,3 +1,4 @@
+import i18n from '../localization/i18n';
 import {Notifications} from 'react-native-notifications';
 import {requestNotifications, RESULTS} from 'react-native-permissions';
 
@@ -40,7 +41,7 @@ export const notificationService = {
     return Notifications.postLocalNotification(
       createNotification(
         'PULSE',
-        'Time to reach your fitness goals!',
+        i18n.t("Time to reach your fitness goals!"),
         new Date(Date.now() + 1000).toISOString(),
       ),
     );
@@ -49,8 +50,8 @@ export const notificationService = {
   scheduleReminder() {
     return Notifications.postLocalNotification(
       createNotification(
-        'Workout reminder',
-        'Your next workout is waiting for you!',
+        i18n.t("Workout reminder"),
+        i18n.t("Your next workout is waiting for you!"),
         new Date(Date.now() + 10000).toISOString(),
       ),
     );

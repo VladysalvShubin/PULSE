@@ -1,3 +1,6 @@
+import {useTranslation} from 'react-i18next';
+import {settingsStore} from '../../stores/SettingsStore';
+import {observer} from 'mobx-react-lite';
 import React, {useRef, useState} from 'react';
 import {FlatList, Text, Pressable} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -13,7 +16,8 @@ import WorkoutBottomSheet from '../../components/WorkoutBottomSheet';
 import {colors, globalStyles} from '../../theme/globalStyles';
 import {RootStackParamList} from '../../navigation/types';
 
-export default function WorkoutsScreen() {
+function WorkoutsScreen() {
+  const {t, i18n} = useTranslation();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
@@ -47,14 +51,14 @@ export default function WorkoutsScreen() {
       edges={['top', 'left', 'right']}
       style={globalStyles.screen}>
 
-      <Text style={globalStyles.heading}>Workouts</Text>
+      <Text style={globalStyles.heading}>{t("workouts")}</Text>
 
       <Pressable
         style={globalStyles.card}
         onPress={() => setDatePickerOpen(true)}>
 
         <Text style={globalStyles.secondary}>
-          Workout date
+          {t("Workout date")}
         </Text>
 
         <Text style={{
@@ -63,7 +67,7 @@ export default function WorkoutsScreen() {
           fontWeight: 'bold',
           marginVertical: 6,
         }}>
-          {date.toLocaleDateString('en-GB', {
+          {date.toLocaleDateString(i18n.language, {
             day: 'numeric',
             month: 'long',
             year: 'numeric',
@@ -71,7 +75,7 @@ export default function WorkoutsScreen() {
         </Text>
 
         <Text style={globalStyles.secondary}>
-          Tap to select a date
+          {t("Tap to select a date")}
         </Text>
       </Pressable>
 
@@ -80,16 +84,17 @@ export default function WorkoutsScreen() {
         open={datePickerOpen}
         date={date}
         mode="date"
-        theme="dark"
-        title="Select workout date"
-        confirmText="Confirm"
-        cancelText="Cancel"
+        locale={i18n.language}
+        theme={settingsStore.theme}
+        title={t("Select workout date")}
+        confirmText={t("Confirm")}
+        cancelText={t("Cancel")}
         onConfirm={selectedDate => {
           setDatePickerOpen(false);
           setDate(selectedDate);
 
           showMessage({
-            message: 'Workout date selected',
+            message: t("Workout date selected"),
             type: 'success',
           });
         }}
@@ -119,3 +124,4 @@ export default function WorkoutsScreen() {
     </SafeAreaView>
   );
 }
+export default observer(WorkoutsScreen);

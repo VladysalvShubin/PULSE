@@ -1,3 +1,4 @@
+import i18n from '../localization/i18n';
 import {makeAutoObservable, runInAction} from 'mobx';
 import {secureStorage} from '../services/storage';
 
@@ -40,7 +41,7 @@ class AuthStore {
 
   async login(email: string, password: string) {
     if (!email.includes('@') || password.length < 6) {
-      throw new Error('Invalid email or password');
+      throw new Error(i18n.t('Invalid email or password'));
     }
 
     const session: Session = {

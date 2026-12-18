@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React, {useState} from 'react';
 import {
   View,
@@ -12,7 +14,8 @@ import {showMessage} from 'react-native-flash-message';
 import {cameraService} from '../services/camera';
 import {colors, globalStyles} from '../theme/globalStyles';
 
-export default function ProgressMedia() {
+function ProgressMedia() {
+  const {t} = useTranslation();
   const [media, setMedia] = useState<Asset | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -28,15 +31,15 @@ export default function ProgressMedia() {
         setMedia(result);
 
         showMessage({
-          message: 'Media captured successfully',
+          message: t("Media captured successfully"),
           type: 'success',
         });
       }
     } catch (error) {
       showMessage({
-        message: 'Media unavailable',
+        message: t("Media unavailable"),
         description:
-          error instanceof Error ? error.message : 'Try again',
+          error instanceof Error ? error.message : t("Try again"),
         type: 'warning',
       });
     } finally {
@@ -53,11 +56,11 @@ export default function ProgressMedia() {
   return (
     <View style={globalStyles.card}>
       <Text style={globalStyles.text}>
-        Progress photos & videos
+        {t("Progress photos & videos")}
       </Text>
 
       <Text style={[globalStyles.secondary, {marginVertical: 8}]}>
-        Capture your fitness journey.
+        {t("Capture your fitness journey.")}
       </Text>
 
       {media?.uri && (
@@ -74,17 +77,17 @@ export default function ProgressMedia() {
             />
           ) : (
             <Text style={globalStyles.text}>
-              Video selected
+              {t("Video selected")}
             </Text>
           )}
 
           <Text style={[globalStyles.secondary, {marginTop: 8}]}>
-            {media.fileName || 'Progress media'}
+            {media.fileName || t("Progress media")}
           </Text>
 
           {media.duration !== undefined && (
             <Text style={globalStyles.secondary}>
-              Duration: {Math.round(media.duration)}s
+              {t("Duration:")} {Math.round(media.duration)} {t("sec")}
             </Text>
           )}
         </View>
@@ -111,10 +114,12 @@ export default function ProgressMedia() {
               textAlign: 'center',
               fontWeight: '600',
             }}>
-            {item.title}
+            {t(item.title)}
           </Text>
         </Pressable>
       ))}
     </View>
   );
 }
+
+export default observer(ProgressMedia);

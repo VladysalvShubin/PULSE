@@ -1,3 +1,5 @@
+import {useTranslation} from 'react-i18next';
+import {observer} from 'mobx-react-lite';
 import React from 'react';
 import {
   Text,
@@ -18,10 +20,11 @@ type Props = NativeStackScreenProps<
   'ArticleDetails'
 >;
 
-export default function ArticleDetailsScreen({
+function ArticleDetailsScreen({
   route,
   navigation,
 }: Props) {
+  const {t} = useTranslation();
   const {width} = useWindowDimensions();
 
   const article = articles.find(
@@ -32,7 +35,7 @@ export default function ArticleDetailsScreen({
     return (
       <SafeAreaView style={globalStyles.screen}>
         <Text style={globalStyles.text}>
-          Article not found
+          {t("Article not found")}
         </Text>
       </SafeAreaView>
     );
@@ -48,12 +51,12 @@ export default function ArticleDetailsScreen({
           paddingVertical: 16,
         }}>
         <Text style={{color: colors.primary}}>
-          {article.category}
+          {t(article.category)}
         </Text>
 
         <RenderHTML
           contentWidth={width - 32}
-          source={{html: article.html}}
+          source={{html: t("articleHtml" + article.id, {defaultValue: article.html})}}
           baseStyle={{
             color: colors.text,
             fontSize: 16,
@@ -79,14 +82,16 @@ export default function ArticleDetailsScreen({
             })
           }>
           <Text style={{
-            color: '#101210',
+            color: colors.buttonText,
             textAlign: 'center',
             fontWeight: 'bold',
           }}>
-            Read more online
+            {t("Read more online")}
           </Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
 }
+
+export default observer(ArticleDetailsScreen);
