@@ -15,6 +15,9 @@ import {
   Coordinates,
 } from '../../services/location';
 
+import {shareService} from '../../services/share';
+import {clipboardService} from '../../services/clipboard';
+
 export default function ActivityScreen() {
   const [tracking, setTracking] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -22,6 +25,7 @@ export default function ActivityScreen() {
     useState<Coordinates | null>(null);
   const [distance, setDistance] = useState(0);
   const [seconds, setSeconds] = useState(0);
+  const [pastedText, setPastedText] = useState('');
 
   const watchId = useRef<number | null>(null);
   const previousPosition = useRef<Coordinates | null>(null);
@@ -126,6 +130,10 @@ export default function ActivityScreen() {
       watchId.current = null;
     }
 
+    setSeconds(
+      Math.floor((Date.now() - startedAt.current) / 1000),
+    );
+
     setTracking(false);
 
     showMessage({
@@ -136,6 +144,48 @@ export default function ActivityScreen() {
 
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
+
+  const workoutSummary =
+    `My PULSE workout!\n` +
+    `Distance: ${(distance / 1000).toFixed(2)} km\n` +
+    `Duration: ${minutes}m ${remainingSeconds}s`;
+
+  async function handleShare() {
+    try {
+      await shareService.shareWorkout(distance, seconds);
+    } catch {
+      showMessage({
+        message: 'Could not share workout',
+        type: 'danger',
+      });
+    }
+  }
+
+  function handleCopy() {
+    clipboardService.copy(workoutSummary);
+
+    showMessage({
+      message: 'Workout result copied',
+      type: 'success',
+    });
+  }
+
+  async function handlePaste() {
+    try {
+      const text = await clipboardService.paste();
+      setPastedText(text);
+
+      showMessage({
+        message: text ? 'Text pasted' : 'Clipboard is empty',
+        type: text ? 'success' : 'warning',
+      });
+    } catch {
+      showMessage({
+        message: 'Could not read clipboard',
+        type: 'danger',
+      });
+    }
+  }
 
   return (
     <SafeAreaView
@@ -150,87 +200,156 @@ export default function ActivityScreen() {
         stickySectionHeadersEnabled={false}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          <View style={globalStyles.card}>
-            <Text style={globalStyles.text}>
-              Outdoor workout
-            </Text>
-
-            <Text style={{
-              color: colors.primary,
-              fontSize: 36,
-              fontWeight: 'bold',
-              marginTop: 12,
-            }}>
-              {(distance / 1000).toFixed(2)} km
-            </Text>
-
-            <Text style={[
-              globalStyles.text,
-              {marginBottom: 12},
-            ]}>
-              {String(minutes).padStart(2, '0')}:
-              {String(remainingSeconds).padStart(2, '0')}
-            </Text>
-
-            <Text style={globalStyles.secondary}>
-              GPS: {
-                tracking
-                  ? position
-                    ? 'Active'
-                    : 'Searching...'
-                  : 'Inactive'
-              }
-            </Text>
-
-            {position && (
-              <>
-                <Text style={globalStyles.secondary}>
-                  Latitude: {position.latitude.toFixed(5)}
-                </Text>
-
-                <Text style={globalStyles.secondary}>
-                  Longitude: {position.longitude.toFixed(5)}
-                </Text>
-
-                <Text style={globalStyles.secondary}>
-                  Accuracy: {Math.round(position.accuracy)} m
-                </Text>
-              </>
-            )}
-
-            <Pressable
-              disabled={starting}
-              onPress={
-                tracking ? stopTracking : startTracking
-              }
-              style={{
-                backgroundColor: tracking
-                  ? '#EF4444'
-                  : colors.primary,
-                padding: 14,
-                borderRadius: 12,
-                marginTop: 16,
-              }}>
-              <Text style={{
-                color: tracking ? '#FFFFFF' : '#101210',
-                fontWeight: 'bold',
-                textAlign: 'center',
-              }}>
-                {starting
-                  ? 'Starting...'
-                  : tracking
-                    ? 'Stop workout'
-                    : 'Start workout'}
+          <View>
+            <View style={globalStyles.card}>
+              <Text style={globalStyles.text}>
+                Outdoor workout
               </Text>
-            </Pressable>
+
+              <Text style={{
+                color: colors.primary,
+                fontSize: 36,
+                fontWeight: 'bold',
+                marginTop: 12,
+              }}>
+                {(distance / 1000).toFixed(2)} km
+              </Text>
+
+              <Text style={[
+                globalStyles.text,
+                {marginBottom: 12},
+              ]}>
+                {String(minutes).padStart(2, '0')}:
+                {String(remainingSeconds).padStart(2, '0')}
+              </Text>
+
+              <Text style={globalStyles.secondary}>
+                GPS: {
+                  tracking
+                    ? position
+                      ? 'Active'
+                      : 'Searching...'
+                    : 'Inactive'
+                }
+              </Text>
+
+              {position && (
+                <>
+                  <Text style={globalStyles.secondary}>
+                    Latitude: {position.latitude.toFixed(5)}
+                  </Text>
+
+                  <Text style={globalStyles.secondary}>
+                    Longitude: {position.longitude.toFixed(5)}
+                  </Text>
+
+                  <Text style={globalStyles.secondary}>
+                    Accuracy: {Math.round(position.accuracy)} m
+                  </Text>
+                </>
+              )}
+
+              <Pressable
+                disabled={starting}
+                onPress={
+                  tracking ? stopTracking : startTracking
+                }
+                style={{
+                  backgroundColor: tracking
+                    ? '#EF4444'
+                    : colors.primary,
+                  padding: 14,
+                  borderRadius: 12,
+                  marginTop: 16,
+                }}>
+                <Text style={{
+                  color: tracking ? '#FFFFFF' : '#101210',
+                  fontWeight: 'bold',
+                  textAlign: 'center',
+                }}>
+                  {starting
+                    ? 'Starting...'
+                    : tracking
+                      ? 'Stop workout'
+                      : 'Start workout'}
+                </Text>
+              </Pressable>
+            </View>
+
+            <View style={globalStyles.card}>
+              <Text style={[
+                globalStyles.text,
+                {marginBottom: 12},
+              ]}>
+                Share your progress
+              </Text>
+
+              <Pressable
+                onPress={handleShare}
+                style={{
+                  backgroundColor: colors.primary,
+                  padding: 14,
+                  borderRadius: 12,
+                  marginBottom: 10,
+                }}>
+                <Text style={{
+                  color: '#101210',
+                  fontWeight: 'bold',
+                  textAlign: 'center',
+                }}>
+                  Share result
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={handleCopy}
+                style={{
+                  borderWidth: 1,
+                  borderColor: colors.primary,
+                  padding: 14,
+                  borderRadius: 12,
+                  marginBottom: 10,
+                }}>
+                <Text style={{
+                  color: colors.primary,
+                  textAlign: 'center',
+                }}>
+                  Copy result
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={handlePaste}
+                style={{
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  padding: 14,
+                  borderRadius: 12,
+                }}>
+                <Text style={{
+                  color: colors.text,
+                  textAlign: 'center',
+                }}>
+                  Paste text
+                </Text>
+              </Pressable>
+
+              {!!pastedText && (
+                <Text style={[
+                  globalStyles.secondary,
+                  {marginTop: 12},
+                ]}>
+                  {pastedText}
+                </Text>
+              )}
+            </View>
           </View>
         }
         renderSectionHeader={({section}) => (
-          <Text
-            style={[
-              globalStyles.secondary,
-              {marginBottom: 12, marginTop: 8},
-            ]}>
+          <Text style={[
+            globalStyles.secondary,
+            {marginBottom: 12, marginTop: 8},
+          ]}>
             {section.title}
           </Text>
         )}

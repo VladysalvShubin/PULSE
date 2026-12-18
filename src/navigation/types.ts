@@ -1,6 +1,9 @@
 export type RootStackParamList = {
   Main: undefined;
   WorkoutDetails: {workoutId: string};
+  ArticleDetails: {articleId: string};
+  WebArticle: {url: string; title: string};
+  Contacts: undefined;
 };
 
 export type BottomTabParamList = {

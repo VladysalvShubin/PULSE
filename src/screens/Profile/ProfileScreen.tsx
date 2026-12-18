@@ -1,3 +1,6 @@
+import {useNavigation} from '@react-navigation/native';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import {RootStackParamList} from '../../navigation/types';
 import React, {useEffect, useState} from 'react';
 import {
   Text,
@@ -23,6 +26,9 @@ type DeviceData = Awaited<
 >;
 
 const ProfileScreen = observer(function ProfileScreen() {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
   const [busy, setBusy] = useState(false);
   const [device, setDevice] = useState<DeviceData | null>(null);
   const [deviceError, setDeviceError] = useState(false);
@@ -288,6 +294,18 @@ const ProfileScreen = observer(function ProfileScreen() {
             API: {appConfig.apiUrl}
           </Text>
         </View>
+
+
+        <Pressable
+          style={globalStyles.card}
+          onPress={() => navigation.navigate('Contacts')}>
+          <Text style={globalStyles.text}>
+            Invite friends
+          </Text>
+          <Text style={globalStyles.secondary}>
+            Find contacts and share an invitation
+          </Text>
+        </Pressable>
 
         <Pressable
           onPress={handleLogout}

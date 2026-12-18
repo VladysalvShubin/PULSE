@@ -35,6 +35,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>PULSE uses your camera to capture progress photos and videos.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>PULSE uses your contacts to help you invite friends to workouts.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Use Face ID to securely unlock your PULSE account.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
