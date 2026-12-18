@@ -33,12 +33,27 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string/>
+	<key>NSCameraUsageDescription</key>
+	<string>PULSE uses your camera to capture progress photos and videos.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Use Face ID to securely unlock your PULSE account.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>PULSE uses your location to track outdoor workouts.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>PULSE uses your microphone when recording progress videos.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
+	<key>RCTUseAssetCatalog</key>
+	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>BarlowCondensed-Bold.ttf</string>
+		<string>Inter_18pt-Bold.ttf</string>
+		<string>Inter_18pt-Medium.ttf</string>
+		<string>BarlowCondensed-SemiBold.ttf</string>
+		<string>Inter_18pt-SemiBold.ttf</string>
+		<string>Inter_18pt-Regular.ttf</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -56,8 +71,6 @@
 			</array>
 		</dict>
 	</dict>
-	<key>RCTUseAssetCatalog</key>
-	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
@@ -77,14 +90,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
-	<key>UIAppFonts</key>
-	<array>
-		<string>BarlowCondensed-Bold.ttf</string>
-		<string>Inter_18pt-Bold.ttf</string>
-		<string>Inter_18pt-Medium.ttf</string>
-		<string>BarlowCondensed-SemiBold.ttf</string>
-		<string>Inter_18pt-SemiBold.ttf</string>
-		<string>Inter_18pt-Regular.ttf</string>
-	</array>
 </dict>
 </plist>

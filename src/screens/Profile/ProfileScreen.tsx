@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Text,
   View,
@@ -9,15 +9,45 @@ import {
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {observer} from 'mobx-react-lite';
 import {showMessage} from 'react-native-flash-message';
+import {useNetInfo} from '@react-native-community/netinfo';
 
 import {authStore} from '../../stores/AuthStore';
 import {settingsStore} from '../../stores/SettingsStore';
 import {biometricService} from '../../services/biometrics';
 import {appConfig} from '../../services/config';
+import {deviceService} from '../../services/device';
 import {colors, globalStyles} from '../../theme/globalStyles';
+
+type DeviceData = Awaited<
+  ReturnType<typeof deviceService.getInfo>
+>;
 
 const ProfileScreen = observer(function ProfileScreen() {
   const [busy, setBusy] = useState(false);
+  const [device, setDevice] = useState<DeviceData | null>(null);
+  const [deviceError, setDeviceError] = useState(false);
+
+  const netInfo = useNetInfo();
+
+  useEffect(() => {
+    let active = true;
+
+    deviceService.getInfo()
+      .then(info => {
+        if (active) {
+          setDevice(info);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setDeviceError(true);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleBiometrics() {
     try {
@@ -86,6 +116,13 @@ const ProfileScreen = observer(function ProfileScreen() {
       setBusy(false);
     }
   }
+
+  const connectionStatus =
+    netInfo.isConnected === null
+      ? 'Checking...'
+      : netInfo.isConnected
+        ? 'Connected'
+        : 'Disconnected';
 
   return (
     <SafeAreaView
@@ -162,6 +199,82 @@ const ProfileScreen = observer(function ProfileScreen() {
               }}
             />
           </View>
+        </View>
+
+        <View style={globalStyles.card}>
+          <Text style={globalStyles.text}>
+            Network connection
+          </Text>
+
+          <Text
+            style={{
+              color: netInfo.isConnected
+                ? colors.primary
+                : colors.secondary,
+              fontSize: 20,
+              marginVertical: 8,
+            }}>
+            {connectionStatus}
+          </Text>
+
+          <Text style={globalStyles.secondary}>
+            Type: {netInfo.type}
+          </Text>
+
+          <Text style={globalStyles.secondary}>
+            Internet: {
+              netInfo.isInternetReachable === null
+                ? 'Checking...'
+                : netInfo.isInternetReachable
+                  ? 'Available'
+                  : 'Unavailable'
+            }
+          </Text>
+        </View>
+
+        <View style={globalStyles.card}>
+          <Text style={[
+            globalStyles.text,
+            {marginBottom: 8},
+          ]}>
+            Device information
+          </Text>
+
+          {device ? (
+            <>
+              <Text style={globalStyles.secondary}>
+                Brand: {device.brand}
+              </Text>
+              <Text style={globalStyles.secondary}>
+                Model: {device.model}
+              </Text>
+              <Text style={globalStyles.secondary}>
+                OS: {device.systemName} {device.systemVersion}
+              </Text>
+              <Text style={globalStyles.secondary}>
+                App version: {device.appVersion}
+              </Text>
+              <Text style={globalStyles.secondary}>
+                Build: {device.buildNumber}
+              </Text>
+              <Text style={globalStyles.secondary}>
+                Simulator: {device.isEmulator ? 'Yes' : 'No'}
+              </Text>
+              <Text style={globalStyles.secondary}>
+                Battery: {
+                  device.batteryLevel >= 0
+                    ? `${Math.round(device.batteryLevel * 100)}%`
+                    : 'Unavailable'
+                }
+              </Text>
+            </>
+          ) : (
+            <Text style={globalStyles.secondary}>
+              {deviceError
+                ? 'Device information unavailable'
+                : 'Loading device information...'}
+            </Text>
+          )}
         </View>
 
         <View style={globalStyles.card}>
