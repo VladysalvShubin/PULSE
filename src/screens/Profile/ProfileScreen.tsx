@@ -1,3 +1,4 @@
+import WorkoutNotifications from '../../components/WorkoutNotifications';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {RootStackParamList} from '../../navigation/types';
@@ -306,6 +307,8 @@ const ProfileScreen = observer(function ProfileScreen() {
             Find contacts and share an invitation
           </Text>
         </Pressable>
+
+        <WorkoutNotifications />
 
         <Pressable
           onPress={handleLogout}

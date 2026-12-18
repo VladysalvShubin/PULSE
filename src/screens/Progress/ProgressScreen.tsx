@@ -1,3 +1,4 @@
+import ProgressMedia from '../../components/ProgressMedia';
 import React, {useEffect, useState} from 'react';
 import {Text, View, Pressable, ScrollView} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -212,6 +213,7 @@ export default function ProgressScreen() {
             </Text>
           </Pressable>
         </View>
+        <ProgressMedia />
       </ScrollView>
     </SafeAreaView>
   );

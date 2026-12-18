@@ -1,0 +1,19 @@
+diff --git a/node_modules/react-native/scripts/spm/generate-spm-autolinking.js b/node_modules/react-native/scripts/spm/generate-spm-autolinking.js
+index 1c03fa7..f96b4cd 100644
+--- a/node_modules/react-native/scripts/spm/generate-spm-autolinking.js
++++ b/node_modules/react-native/scripts/spm/generate-spm-autolinking.js
+@@ -710,7 +710,13 @@ function linkHeaderTree(
+     for (const entry of entries) {
+       const {name} = entry;
+       if (entry.isDirectory()) {
+-        if (SKIP_DIRS_DEFAULT.has(name) || skipDirNames.has(name)) continue;
++        if (
++          SKIP_DIRS_DEFAULT.has(name) ||
++          skipDirNames.has(name) ||
++          name.endsWith('.xcframework') ||
++          name.endsWith('.framework') ||
++          ['windows', 'OCMock', 'RNNotificationsTests'].includes(name)
++        ) continue;
+         collect(path.join(dir, name), path.join(relBase, name));
+       } else if (entry.isFile() && HEADER_EXTENSIONS.has(path.extname(name))) {
+         headers.push({
