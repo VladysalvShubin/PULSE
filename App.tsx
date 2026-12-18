@@ -1,4 +1,9 @@
 import React from 'react';
+import {Provider} from 'react-redux';
+import {ApolloProvider} from '@apollo/client/react';
+import {apolloClient} from './src/apollo/client';
+import {store} from './src/redux/store';
+import {loadWorkoutProgress} from './src/redux/progressSlice';
 import {useTranslation} from 'react-i18next';
 import {StatusBar} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
@@ -19,7 +24,13 @@ initializeStyles();
 
 const App = observer(function App() {
   const {t} = useTranslation();
+
+  React.useEffect(() => {
+    void store.dispatch(loadWorkoutProgress());
+  }, []);
   return (
+    <Provider store={store}>
+    <ApolloProvider client={apolloClient}>
     <GestureHandlerRootView
       style={{
         flex: 1,
@@ -57,6 +68,8 @@ const App = observer(function App() {
         </BottomSheetModalProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
+    </ApolloProvider>
+    </Provider>
   );
 });
 

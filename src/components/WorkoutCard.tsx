@@ -12,10 +12,11 @@ import {globalStyles} from '../theme/globalStyles';
 
 type Props = {
   workout: Workout;
+  favorite?: boolean;
   onPress: () => void;
 };
 
-function WorkoutCard({workout, onPress}: Props) {
+function WorkoutCard({workout, onPress, favorite = false}: Props) {
   const {t} = useTranslation();
   const scale = useSharedValue(1);
 
@@ -35,7 +36,7 @@ function WorkoutCard({workout, onPress}: Props) {
           scale.value = withSpring(1);
         }}>
         <Text style={globalStyles.text}>
-          {t(workout.title)}
+          {favorite ? '★ ' : ''}{t(workout.title)}
         </Text>
 
         <Text style={globalStyles.secondary}>

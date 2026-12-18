@@ -94,5 +94,16 @@
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>PULSE uses your photo library to select progress photos and videos.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>org.pulse.deeplink</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pulse</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

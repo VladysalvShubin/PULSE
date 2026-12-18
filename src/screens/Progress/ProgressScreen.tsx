@@ -1,4 +1,8 @@
 import {useTranslation} from 'react-i18next';
+import {useSelector} from 'react-redux';
+import type {RootState} from '../../redux/store';
+import {weeklyCount} from '../../redux/progressSlice';
+import ProgressSyncStatus from '../../components/ProgressSyncStatus';
 import {observer} from 'mobx-react-lite';
 import ProgressMedia from '../../components/ProgressMedia';
 import React, {useEffect, useState} from 'react';
@@ -18,6 +22,9 @@ import {permissionService} from '../../services/permissions';
 function ProgressScreen() {
   const {t} = useTranslation();
   const progress = useSharedValue(0);
+  const {completed, status} = useSelector((state: RootState) => state.progress);
+  const count = weeklyCount(completed);
+  const goal = 5;
 
   const [cameraStatus, setCameraStatus] =
     useState('Not checked');
@@ -26,8 +33,8 @@ function ProgressScreen() {
     useState('Not checked');
 
   useEffect(() => {
-    progress.value = withTiming(60, {duration: 1200});
-  }, [progress]);
+    progress.value = withTiming(Math.min(100, count / goal * 100), {duration: 1200});
+  }, [progress, count, goal]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     width: `${progress.value}%` as `${number}%`,
@@ -104,7 +111,7 @@ function ProgressScreen() {
             fontWeight: 'bold',
             marginVertical: 12,
           }}>
-            3 / 5
+            {status === 'ready' ? count : '—'} / {goal}
           </Text>
 
           <View style={{
@@ -131,6 +138,7 @@ function ProgressScreen() {
           ]}>
             {t("Workouts completed")}
           </Text>
+          <ProgressSyncStatus />
         </View>
 
         <View style={globalStyles.card}>
