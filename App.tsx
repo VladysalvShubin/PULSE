@@ -5,6 +5,7 @@ import {apolloClient} from './src/apollo/client';
 import {store} from './src/redux/store';
 import {loadWorkoutProgress} from './src/redux/progressSlice';
 import {useTranslation} from 'react-i18next';
+import i18n from './src/localization/i18n';
 import {StatusBar} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
@@ -23,7 +24,7 @@ import {
 initializeStyles();
 
 const App = observer(function App() {
-  const {t} = useTranslation();
+  const {t} = useTranslation(undefined, {i18n});
 
   React.useEffect(() => {
     void store.dispatch(loadWorkoutProgress());
