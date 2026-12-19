@@ -50,6 +50,19 @@ index 0000000..7816edc
 +    ],
 +    cxxLanguageStandard: .cxx20
 +)
+diff --git a/node_modules/react-native-date-picker/android/build.gradle b/node_modules/react-native-date-picker/android/build.gradle
+index b2803c4..ea10692 100644
+--- a/node_modules/react-native-date-picker/android/build.gradle
++++ b/node_modules/react-native-date-picker/android/build.gradle
+@@ -51,7 +51,7 @@ android {
+     buildTypes {
+         release {
+             minifyEnabled false
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+         }
+     }
+ }
 diff --git a/node_modules/react-native-date-picker/ios/DatePicker.m b/node_modules/react-native-date-picker/ios/DatePicker.m
 index e747f3f..b5d891c 100644
 --- a/node_modules/react-native-date-picker/ios/DatePicker.m

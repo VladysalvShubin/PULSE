@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "809225861157",
+    "project_id": "pulse-9ee12",
+    "storage_bucket": "pulse-9ee12.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:809225861157:android:126ceafbba058fab4ce7cc",
+        "android_client_info": {
+          "package_name": "com.pulse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVJbKLO06gHasu-TFYH-QpBwV2XwC7qHI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
